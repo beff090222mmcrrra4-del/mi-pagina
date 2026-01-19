@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landing Educativa Interactiva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Quicksand', Arial, sans-serif; background: linear-gradient(135deg, #f8fafc 0%, #ffe5ec 100%); margin: 0; padding: 0; color: #344254; }
+    header { background: #d0f4de; padding: 2em 0 1.5em 0; text-align: center; box-shadow: 0 2px 8px #f4c2c2; border-radius: 0 0 40px 40px; }
+    header h1 { font-size: 2.6em; margin: 0.2em 0 0.1em 0; color: #67acc1; font-weight: 600; }
+    header p { font-size: 1.15em; color: #9b5de5; margin-bottom: 0.5em; }
+    .container { max-width: 1000px; margin: 2em auto; padding: 2.5em; background-color: #f9f7fa; border-radius: 20px; box-shadow: 0 4px 12px #e0eaff80; }
+    .section-title { color: #647aad; font-weight: 600; border-left: 7px solid #d0f4de; background: #fff4e6; padding: 0.4em 0.7em; margin: 2.5em 0 1.4em 0; font-size: 1.18em; border-radius: 7px; box-shadow: 1px 1px 6px #ffe5ec55; }
+    .explanation { background: #fff4e6; border-left: 5px solid #fad2e1; margin: 1em 0; padding: 1.3em 2em; color: #757575; border-radius: 12px; }
+    .form-section { background: #f6e7ff; padding: 2em 1.5em 1.5em 1.5em; border-radius: 20px; box-shadow: 1px 2px 8px #cdb4db33; margin-bottom: 2em; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .form-section h2 { color: #9b5de5; font-weight: 600; margin-bottom: 1em; }
+    form label { display: block; margin-bottom: 0.3em; font-weight: 600; color: #647aad; margin-left: 0.2em; }
+    form input, form textarea { width: 100%; padding: 0.9em; border-radius: 9px; border: 1px solid #cccccc; background: #eef6fb; margin-bottom: 1.2em; font-family: inherit; transition: border 0.3s; font-size: 1em; }
+    form input:focus, form textarea:focus { border-color: #9b5de5; outline: none; }
+    .form-section button { background: linear-gradient(90deg, #f9f7fa 0%, #67acc1 100%); color: #fff; border: none; padding: 0.95em 2.4em; font-size: 1.18em; font-weight: 600; border-radius: 7px; box-shadow: 0 1px 8px #1fa2ff13; letter-spacing: 0.0em; cursor: pointer; margin-top: 0.4em; transition: background 0.2s;}
+    .form-section button:hover { background: linear-gradient(90deg, #67acc1 0%, #f9f7fa 100%); color: #647aad; }
+    #form-message { margin-top: 1.1em; background: #d0f4de; color: #227b4c; border-radius: 8px; padding: 0.82em 1.2em; font-size: 1.1em; text-align: center; display: none; }
+    .investigacion-section { background: #f9f6ff; border-radius: 18px; box-shadow:0 2px 10px #e1e8f033; margin:2em auto; padding:2em 2em 2em 2.5em; }
+    .investigacion-title { font-size:1.35em; color:#9b5de5; font-weight:700; margin-bottom: .8em;}
+    .investigacion-subtitle { font-size:1.12em; color:#67acc1; font-weight:600; margin-top:1.7em; margin-bottom:.33em;}
+    .investigacion-section ul, .investigacion-section ol { margin-left:1.1em; }
+    .tema-section { background: #fff4e6; margin: 2.2em 0 2em 0; padding: 1.7em 1.2em; border-radius: 21px; box-shadow: 1px 2px 8px #ffe5ec33; }
+    .tema-title { font-size: 1.5em; margin-bottom: 0.5em; color: #f08080; font-weight:700; }
+    .tema-descr { font-size: 1.07em; color: #64679c; margin-bottom:1.2em;}
+    .videos-row { display: flex; flex-wrap: wrap; gap: 23px; justify-content: flex-start; margin-bottom:1.3em;}
+    .video-link-box {
+      flex: 1 0 190px;
+      min-width: 210px;
+      max-width: 250px;
+      background: #f9f7fa;
+      border-radius: 12px;
+      padding: 1.2em 0.7em 1em 0.7em;
+      text-align: center;
+      box-shadow: 0 2px 8px #ffe5ec55;
+      margin-bottom: 10px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+    .video-link-box label {
+      font-weight: 500;
+      color: #67acc1;
+      display: block;
+      margin-bottom: 0.7em;
+      font-size: 1.06em;
+      letter-spacing: .02em;
+    }
+
+    /* miniaturas: YouTube -> img, mp4 -> intento captura o <video> */
+    .thumb-wrap { width: 100%; border-radius: 10px; overflow: hidden; position: relative; margin-bottom: 0.8em; background: #eee; display:flex; align-items:center; justify-content:center; }
+    .thumb-img { width: 100%; height: 140px; object-fit: cover; display:block; }
+    .thumb-video { width:100%; height:140px; object-fit:cover; display:block; background:#000; }
+    .thumb-play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.45);
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      pointer-events: none;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
+    .video-link {
+      display: inline-block;
+      background: #fad2e1;
+      color: #584e6c;
+      border-radius: 7px;
+      padding: 0.6em 1.4em;
+      font-size: 1.05em;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: .6em;
+      transition: background 0.2s;
+      box-shadow:0 1px 8px #e1e8f055;
+    }
+    .video-link:hover { background: #e0c3fc; color: #3b2c44; }
+
+    @media (max-width: 1120px) { .container { padding: 1.5em; } .investigacion-section { padding:1em;} .videos-row { gap: 15px; }}
+    @media (max-width: 700px) { .container, .section-title, .form-section, .investigacion-section, .tema-section { padding: 0.7em; border-radius: 13px; } .videos-row { flex-direction: column; align-items: center; } .video-link-box { min-width: unset; width: 100%; } .thumb-img, .thumb-video { height: 180px; } }
+    footer { text-align: center; color: #8d8ca8; margin: 2em auto 1em auto; font-size: 0.98em; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Landing Page Educativa Interactiva</h1>
+  <p>Proyecto para Framework</p>
+</header>
+
+<main>
+  <div class="container">
+    <div class="section-title">¿Qué encontrarás?</div>
+    <div class="explanation">
+      <ul>
+        <li><b>Recursos organizados por temas:</b> Investigación, videos y ejemplo de la Landing Page Interactiva</li>
+        <li><b>Los 17 videos pedidos:</b> Repartidos en temas y proyecto</li>
+        <li><b>Ejemplo:</b> Formulario simple</li>
+      </ul>
+    </div>
+
+    <div class="section-title">Landing Page interactivo</div>
+    <div class="form-section">
+      <h2>Deja tu mensaje</h2>
+      <form id="contactForm" autocomplete="off">
+        <label for="name">Nombre:</label>
+        <input type="text" id="name" placeholder="Tu nombre" required>
+        <label for="email">Correo electrónico:</label>
+        <input type="email" id="email" placeholder="ejemplo@correo.com" required>
+        <label for="message">Mensaje o consulta:</label>
+        <textarea id="message" placeholder="Escribe tu mensaje aquí..." required rows="3"></textarea>
+        <button type="submit">Enviar mensaje</button>
+        <div id="form-message"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="container investigacion-section">
+    <div class="investigacion-title">Investigación: Landing Page Interactivo con Formulario</div>
+  </div>
+  <div class="investigacion-subtitle">¿Qué es un Landing Page Interactivo?</div>
+    <ul>
+      <li>Una <b>landing page</b> es una página diseñada específicamente para convertir visitantes en contactos o clientes.</li>
+      <li>El atributo <b>interactivo</b> se refiere a que la página incorpora elementos dinámicos como animaciones, validaciones en tiempo real, y respuestas inmediatas a los usuarios.</li>
+    </ul>
+    <div class="investigacion-subtitle">Ventajas de un Landing Page Interactivo</div>
+    <ul>
+      <li><b>Mayor conversión</b>: Los elementos interactivos mejoran la experiencia y aumentan las probabilidades de acción del visitante.</li>
+      <li><b>Recopilación de datos</b>: Se pueden obtener datos valiosos a través de formularios personalizados.</li>
+      <li><b>Mejor retención</b>: Las animaciones y la dinámica mantienen la atención del usuario en la página.</li>
+    </ul>
+    <div class="investigacion-subtitle">Elementos Interactivos Comunes</div>
+    <ul>
+      <li>Formularios inteligentes con validaciones instantáneas y campos condicionales.</li>
+      <li>Animaciones (como mensajes de éxito tras enviar el formulario).</li>
+      <li>Integraciones en tiempo real, por ejemplo, autocompletado o captcha.</li>
+      <li>Desplazamientos suaves, sliders y transiciones entre secciones.</li>
+    </ul>
+    <div class="investigacion-subtitle">¿Cómo agregar una Landing Page con Formulario a tu Web?</div>
+    <ol>
+      <li><b>HTML/CSS/JS personalizado:</b> La opción más flexible, ideal para quienes conocen código, usando frameworks o JavaScript.</li>
+      <li><b>Constructores visuales:</b> Plataformas como Unbounce o Elementor permiten crear y colocar la página por medio de iframes o embeds.</li>
+      <li><b>CMS o plugins:</b> Como WordPress + plugins de formularios.</li>
+    </ol>
+    <div class="investigacion-subtitle">Recomendaciones Prácticas</div>
+    <ul>
+      <li>Mantén el formulario breve y con campos únicamente necesarios.</li>
+      <li>Utiliza colores y llamados a la acción que destaquen sobre el fondo.</li>
+      <li>Verifica que sea responsiva para móviles y cumpla normas de privacidad.</li>
+    </ul>
+  </div>
+
+  <!-- videos, 17  -->
+  <div class="tema-section">
+    <div class="tema-title">Videos para las dos materias</div>
+    <div class="tema-descr">Framework y Agiles</div>
+    <div class="videos-row">
+      <div class="video-link-box">
+        <label>Video 1: Python - Datos utilizados en Python</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/PL_9WUtbL0Y?si=gPAtJJMsWSrXU3FV target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="1.mp4" target="_blank" class="video-link">Ver video</a>
+      </div>
+      <div class="video-link-box">
+        <label>Video 2: Python - CSS</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/FPgUpW4IbqA?si=Lm-bHRm5gwgeTkb7" target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="2.mp4" target="_blank" class="video-link">Ver video</a>
+      </div>
+      <div class="video-link-box">
+        <label>Video 3: Kanbam</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/1I5qHp0P9HU?si=3igxk2SB07bYtiHK" target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="3.mp4" target="_blank" class="video-link">Ver video</a>
+      </div>
+      <div class="video-link-box">
+        <label>Video 4: Tailwind</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/vrI-2BfbSMs?si=vQI9VQHYHTRqTEUM" target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="4.mp4" target="_blank" class="video-link">Ver video</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tema-section">
+    <div class="tema-title">¿Qué es una Landing Page Interactiva?</div>
+    <div class="tema-descr"></div>
+    <div class="videos-row">
+      <div class="video-link-box">
+        <label>Video 5: Bienvenida</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/pZrEAImsASI?si=ICAJTM20pJBkFXJr" target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="https://youtube.com/shorts/pZrEAImsASI?si=ICAJTM20pJBkFXJr" target="_blank" class="video-link">Ver video</a>
+      </div>
+      <div class="video-link-box">
+        <label>Video 6: ¿Qué es?</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/7B--jRGbsw0?si=WjLeN2JPGtel_RxH" target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="https://youtube.com/shorts/7B--jRGbsw0?si=WjLeN2JPGtel_RxH" target="_blank" class="video-link">Ver video</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tema-section">
+    <div class="tema-title">Ventajas de una Landing Page Interactiva</div>
+    <div class="tema-descr"></div>
+    <div class="videos-row">
+      <div class="video-link-box">
+        <label>Video 7: Ventajas de una Landing Page Interactiva</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/1cKRLmaXcrk?si=UsphbOdUBLVrlQXG" target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="https://youtube.com/shorts/1cKRLmaXcrk?si=UsphbOdUBLVrlQXG" target="_blank" class="video-link">Ver video</a>
+      </div>
+      <div class="video-link-box">
+        <label>Video 8: Elementos Interactivos en Nuestra Página</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/O_kXxXsvZT8?si=DngNPnjAUAGHIjt6" target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="https://youtube.com/shorts/O_kXxXsvZT8?si=DngNPnjAUAGHIjt6" target="_blank" class="video-link">Ver video</a>
+      </div>
+      <div class="video-link-box">
+        <label>Video 9: El Formulario Interactivo - ¿Qué Hace?</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/Z-f3sk6razY?si=_IGryZ9Wdc3qWp7t" target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="https://youtube.com/shorts/Z-f3sk6razY?si=_IGryZ9Wdc3qWp7t" target="_blank" class="video-link">Ver video</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tema-section">
+    <div class="tema-title">Recomendaciones</div>
+    <div class="tema-descr"></div>
+    <div class="videos-row">
+      <div class="video-link-box">
+        <label>Video 10: Recomendaciones para Usar el Formulario</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/VnjXGieU4gE?si=TcWsOe38CQ6D9jXD" target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="https://youtube.com/shorts/VnjXGieU4gE?si=TcWsOe38CQ6D9jXD" target="_blank" class="video-link">Ver video</a>
+      </div>
+      <div class="video-link-box">
+        <label>Video 11: ¿Cómo Navegar entre los Temas y Videos?</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/NfS63W8wOjg?si=79LKlSdEAVa_ROJw" target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="https://youtube.com/shorts/NfS63W8wOjg?si=79LKlSdEAVa_ROJw" target="_blank" class="video-link">Ver video</a>
+      </div>
+      <div class="video-link-box">
+        <label>Video 12: Investigación: ¿Por Qué Elegimos Este Diseño?</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/blPpuZ-fiTk?si=Y9ESh4k92abVaTfQ" target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="https://youtube.com/shorts/blPpuZ-fiTk?si=Y9ESh4k92abVaTfQ" target="_blank" class="video-link">Ver video</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tema-section">
+    <div class="tema-title">Cierre y Recomendaciones</div>
+    <div class="tema-descr"></div>
+    <div class="videos-row">
+      <div class="video-link-box">
+        <label>Video 13: Elementos Clave en el Diseño de la Página</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/5I3_vo3mVgI?si=FYsKuZCZ9NSieA4d" target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="https://youtube.com/shorts/5I3_vo3mVgI?si=FYsKuZCZ9NSieA4d" target="_blank" class="video-link">Ver video</a>
+      </div>
+      <div class="video-link-box">
+        <label>Video 14: Consejos para Crear tu Propia Landing Interactiva</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/0Lp_-zjADPc?si=RbsCO_b0yV7wd2JA" target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="https://youtube.com/shorts/0Lp_-zjADPc?si=RbsCO_b0yV7wd2JA" target="_blank" class="video-link">Ver video</a>
+      </div>
+      <div class="video-link-box">
+        <label>Video 15: Importancia de la Privacidad y Seguridad</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/8X9dd0Im62g?si=pO9dkkl5k1udBM-o" target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="https://youtube.com/shorts/8X9dd0Im62g?si=pO9dkkl5k1udBM-o" target="_blank" class="video-link">Ver video</a>
+      </div>
+      <div class="video-link-box">
+        <label>Video 16: Cómo Mejorar tu Experiencia de Aprendizaje en esta Web</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/JjYK-crzjh4?si=HEqCrHaP-x30EiwW" target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="https://youtube.com/shorts/JjYK-crzjh4?si=HEqCrHaP-x30EiwW" target="_blank" class="video-link">Ver video</a>
+      </div>
+      <div class="video-link-box">
+        <label>Video 17: Cierre</label>
+        <div class="thumb-wrap">
+          <a class="video-link-anchor" href="https://youtube.com/shorts/PAiRiuA_2BY?si=046L2Pxii7pfyJwI" target="_blank" rel="noopener"></a>
+          <span class="thumb-play" aria-hidden="true">▶</span>
+        </div>
+        <a href="https://youtube.com/shorts/PAiRiuA_2BY?si=046L2Pxii7pfyJwI" target="_blank" class="video-link">Ver video</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="background:#d0f4de; margin-bottom:1.5em;">
+    <div style="color:#647aad;font-size:1.13em; padding:1em 0;text-align:center;">
+      <b>Los videos aquí mostrados son exclusivos y no pueden ser alterados ni sustituidos por los visitantes.<br>
+     </b>
+    </div>
+  </div>
+
+</main>
+<footer>
+  &copy; 2026 Página WEB | Creado con todo el fin de aprobar jajaja
+</footer>
+
+<script>
+  function extractYouTubeId(url) {
+    try {
+      const u = new URL(url);
+      if (u.hostname.includes('youtu.be')) return u.pathname.slice(1).split(/[?#]/)[0];
+      if (u.pathname.startsWith('/shorts/')) {
+        const parts = u.pathname.split('/').filter(Boolean);
+        return parts[parts.length-1];
+      }
+      if (u.searchParams && u.searchParams.get('v')) return u.searchParams.get('v');
+      const parts = u.pathname.split('/').filter(Boolean);
+      return parts.length ? parts[parts.length-1].split('?')[0] : null;
+    } catch (e) { return null; }
+  }
+
+  function placeholderSVG(text = 'Miniatura no disponible') {
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270"><rect width="100%" height="100%" fill="#f1e9e6"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#b59ea6" font-size="18">${text}</text></svg>`
+    );
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const wrappers = document.querySelectorAll('.thumb-wrap');
+    wrappers.forEach(async (wrapper) => {
+      const anchor = wrapper.querySelector('a.video-link-anchor');
+      if (!anchor) return;
+      const href = anchor.getAttribute('href') || '';
+      wrapper.innerHTML = ''; 
+      const playIcon = document.createElement('span');
+      playIcon.className = 'thumb-play';
+      playIcon.innerText = '▶';
+
+      if (/youtube\.com|youtu\.be/.test(href)) {
+        const id = extractYouTubeId(href);
+        const img = document.createElement('img');
+        img.className = 'thumb-img';
+        img.alt = anchor.closest('.video-link-box')?.querySelector('label')?.innerText || 'Video';
+        if (id) {
+          img.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+          img.onerror = () => { img.src = placeholderSVG('Miniatura YouTube no disponible'); };
+        } else {
+          img.src = placeholderSVG('Miniatura YouTube no disponible');
+        }
+        anchor.style.display = 'block';
+        anchor.appendChild(img);
+        wrapper.appendChild(anchor);
+        wrapper.appendChild(playIcon);
+        return;
+      }
+
+      if (href.match(/\.mp4(\?.*)?$/i)) {
+        const videoForCapture = document.createElement('video');
+        videoForCapture.src = href;
+        videoForCapture.muted = true;
+        videoForCapture.preload = 'metadata';
+        videoForCapture.playsInline = true;
+        videoForCapture.crossOrigin = 'anonymous';
+
+        const visibleVideo = document.createElement('video');
+        visibleVideo.className = 'thumb-video';
+        visibleVideo.src = href;
+        visibleVideo.muted = true;
+        visibleVideo.preload = 'metadata';
+        visibleVideo.playsInline = true;
+        visibleVideo.setAttribute('aria-hidden', 'true');
+
+        anchor.style.display = 'block';
+        anchor.appendChild(visibleVideo);
+        wrapper.appendChild(anchor);
+        wrapper.appendChild(playIcon);
+
+        try {
+          await new Promise((resolve, reject) => {
+            let done = false;
+            videoForCapture.addEventListener('loadeddata', () => {
+              try {
+                const seekTo = Math.min(0.5, (videoForCapture.duration && videoForCapture.duration / 2) || 0.5);
+                setTimeout(() => {
+                  try { videoForCapture.currentTime = seekTo; } catch(e) { if(!done){ done=true; reject(e); } }
+                }, 50);
+              } catch(e) { if(!done){ done=true; reject(e); } }
+            }, { once: true });
+
+            videoForCapture.addEventListener('seeked', () => {
+              try {
+                const canvas = document.createElement('canvas');
+                canvas.width = videoForCapture.videoWidth || 480;
+                canvas.height = videoForCapture.videoHeight || 270;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(videoForCapture, 0, 0, canvas.width, canvas.height);
+                const dataURL = canvas.toDataURL('image/jpeg');
+                const img = document.createElement('img');
+                img.className = 'thumb-img';
+                img.alt = anchor.closest('.video-link-box')?.querySelector('label')?.innerText || 'Video';
+                img.src = dataURL;
+                anchor.innerHTML = '';
+                anchor.appendChild(img);
+                done = true;
+                resolve();
+              } catch (err) {
+                if(!done){ done=true; reject(err); }
+              } finally {
+                try { videoForCapture.src = ''; } catch(e){}
+              }
+            }, { once: true });
+
+            setTimeout(() => { if(!done){ done=true; reject(new Error('timeout')); } }, 3500);
+          });
+        } catch (err) {
+        }
+        return;
+      }
+      const img = document.createElement('img');
+      img.className = 'thumb-img';
+      img.alt = anchor.closest('.video-link-box')?.querySelector('label')?.innerText || 'Video';
+      img.src = placeholderSVG('Abrir video');
+      anchor.style.display = 'block';
+      anchor.appendChild(img);
+      wrapper.appendChild(anchor);
+      wrapper.appendChild(playIcon);
+    });
+  });
+
+  // Formulario (sin cambios funcionales)
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if(name.length < 2) {
+      showFormMessage("Por favor, escribe un nombre válido.", true);
+      return;
+    }
+    if(!email.match(/.+@.+\..+/)) {
+      showFormMessage("El correo electrónico no es válido.", true);
+      return;
+    }
+    if(message.length < 2) {
+      showFormMessage("Por favor, escribe un mensaje.", true);
+      return;
+    }
+    let msg = `¡Gracias por tu mensaje, ${name}! Pronto te responderemos al correo ${email}.`;
+    showFormMessage(msg, false);
+    this.reset();
+  });
+  function showFormMessage(msg, esError) {
+    const el = document.getElementById('form-message');
+    el.textContent = msg;
+    el.style.background = esError ? "#ffe5ec" : "#d0f4de";
+    el.style.color = esError ? "#e06a76" : "#227b4c";
+    el.style.display = "block";
+    if (!esError) setTimeout(()=>{el.style.display="none";}, 4200);
+  }
+</script>
+</body>
+</html>
